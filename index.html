@@ -102,6 +102,9 @@ const FEATURES = [{"type": "Feature", "properties": {"label": "Hatpokhar 41", "v
 const plotsGroup = L.layerGroup().addTo(map);
 const plotLayers = [];
 
+const HA_PER_KATTHA = 0.012646; // Eastern UP / Deoria standard (1 Bigha = 20 Kattha = 0.2529 ha)
+function fmtKattha(ha) { return `${(ha / HA_PER_KATTHA).toFixed(2)} Kattha`; }
+
 function baseColor(v) {
   if (v === 'Aithi') return '#00e5ff';
   if (v === 'Sasna') return '#ff9100';
@@ -120,14 +123,14 @@ FEATURES.forEach(feat => {
   const ownersHtml = p.owners && p.owners.length
     ? `<ol class="owners-list">${p.owners.map(o => {
         const sh = p.owner_shares && p.owner_shares[o];
-        return sh ? `<li>${o} — <b>${sh.pct}%</b> (${sh.ha.toFixed(4)} ha)</li>` : `<li>${o}</li>`;
+        return sh ? `<li>${o} — <b>${sh.pct}%</b> (${sh.ha.toFixed(4)} ha / ${fmtKattha(sh.ha)})</li>` : `<li>${o}</li>`;
       }).join('')}</ol>`
     : '<i>No individual owners listed</i>';
 
   layer.bindPopup(
     `<div style="min-width:230px">
       <b>${p.label}</b><br/>
-      <b>Khata:</b> ${p.khata_curr} &bull; <b>Area:</b> ${p.ror_ha.toFixed(3)} ha<br/>
+      <b>Khata:</b> ${p.khata_curr} &bull; <b>Area:</b> ${p.ror_ha.toFixed(3)} ha (${fmtKattha(p.ror_ha)})<br/>
       <b>Current Holders (${p.owners.length}):</b>
       ${ownersHtml}
     </div>`,
@@ -203,7 +206,7 @@ EXTRA_RECTS.forEach(c => {
   rect.bindPopup(
     `<div style="min-width:230px">
       <b>${c.v} — Gata ${c.g}</b><br/>
-      <b>Khata:</b> ${c.k} &bull; <b>Area:</b> ${c.ha.toFixed(3)} ha<br/>
+      <b>Khata:</b> ${c.k} &bull; <b>Area:</b> ${c.ha.toFixed(3)} ha (${fmtKattha(c.ha)})<br/>
       <b>Current Holders (${c.o.length}):</b>
       ${ownersHtml}
     </div>`, { maxWidth: 320 }
@@ -297,7 +300,7 @@ function renderKathMatches(selectedNorms) {
     rect.bindPopup(
       `<div style="min-width:230px">
         <b>Kathghara — Gata ${c.g}</b> <span style="color:#d81b60;font-size:11px;">(Approx. location)</span><br/>
-        <b>Khata:</b> ${c.k} &bull; <b>Area:</b> ${c.ha.toFixed(3)} ha<br/>
+        <b>Khata:</b> ${c.k} &bull; <b>Area:</b> ${c.ha.toFixed(3)} ha (${fmtKattha(c.ha)})<br/>
         <b>Current Holders (${c.o.length}):</b>
         ${ownersHtml}
       </div>`, { maxWidth: 320 }
@@ -389,7 +392,7 @@ function applySelected() {
     matchBounds = matchBounds ? matchBounds.extend(kb) : kb;
   }
 
-  const haTxt = totalHa > 0 ? ` • Total Share: ${totalHa.toFixed(4)} ha` : '';
+  const haTxt = totalHa > 0 ? ` • Total Share: ${totalHa.toFixed(4)} ha (${fmtKattha(totalHa)})` : '';
   const kathTxt = kathMatches > 0 ? ` (incl. ${kathMatches} approx. in Kathghara)` : '';
   statusEl.textContent = matches ? `Matched ${matches} plot(s)${kathTxt}${haTxt}` : 'No plots matched';
   if (matchBounds) map.fitBounds(matchBounds, { maxZoom: 18, padding: [40, 40] });
@@ -482,7 +485,7 @@ map.on('click', e => {
     popup.setContent(
       `<div style="min-width:230px">
         <b>${best.v} — Gata ${best.g}</b><br/>
-        <b>Khata:</b> ${best.k} &bull; <b>Area:</b> ${best.ha.toFixed(3)} ha<br/>
+        <b>Khata:</b> ${best.k} &bull; <b>Area:</b> ${best.ha.toFixed(3)} ha (${fmtKattha(best.ha)})<br/>
         <b>Current Holders (${best.o.length}):</b>
         ${ownersHtml}
       </div>`
