@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+<Document>
+  <name>Deoria Ancestral Land Records (UP BhuNaksha)</name>
+  <description>Verified cadastral boundaries from UP BhuNaksha (Tehsil Bhatpar Rani, District Deoria)</description>
+  <Style id="Confirmed_S">
+    <LineStyle><color>ff76e600</color><width>2.5</width></LineStyle>
+    <PolyStyle><color>5576e600</color></PolyStyle>
+  </Style>
+  <Style id="Confirmed_V">
+    <LineStyle><color>ff76e600</color><width>2.5</width></LineStyle>
+    <PolyStyle><color>5576e600</color></PolyStyle>
+  </Style>
+  <Style id="Review_A">
+    <LineStyle><color>ff0091ff</color><width>2.5</width></LineStyle>
+    <PolyStyle><color>550091ff</color></PolyStyle>
+  </Style>
+  <Style id="Duplicate_Check_D">
+    <LineStyle><color>ff4417ff</color><width>2.5</width></LineStyle>
+    <PolyStyle><color>554417ff</color></PolyStyle>
+  </Style>
+  <Style id="Abadi_B">
+    <LineStyle><color>fff6b629</color><width>2.5</width></LineStyle>
+    <PolyStyle><color>55f6b629</color></PolyStyle>
+  </Style>
+  <Folder><name>Hatpokhar</name>
+    <Placemark>
+      <name>Hatpokhar 41</name>
+      <description><![CDATA[Village: Hatpokhar<br/>Gata No: 41<br/>2015 Khata: 00067 | Current Khata: 00068<br/>Official ROR Area: 0.016 ha (160 sq m)<br/>Map Polygon Area: 0.0206 ha<br/>Status: Review (A)<br/>Google Maps: https://www.google.com/maps?q=26.244194,84.038822]]></description>
+      <styleUrl>#Review_A</styleUrl>
+      <Polygon><outerBoundaryIs><LinearRing><coordinates>
+        84.0388416,26.2443210,0 84.0389080,26.2443033,0 84.0388125,26.2440677,0 84.0387365,26.2440896,0 84.0388416,26.2443210,0
+      </coordinates></LinearRing></outerBoundaryIs></Polygon>
+    </Placemark>
+    <Placemark>
+      <name>Hatpokhar 43</name>
+      <description><![CDATA[Village: Hatpokhar<br/>Gata No: 43<br/>2015 Khata: 00067 | Current Khata: 00068<br/>Official ROR Area: 0.032 ha (320 sq m)<br/>Map Polygon Area: 0.0188 ha<br/>Status: Review (A)<br/>Google Maps: https://www.google.com/maps?q=26.244031,84.039137]]></description>
+      <styleUrl>#Review_A</styleUrl>
+      <Polygon><outerBoundaryIs><LinearRing><coordinates>
+        84.0390811,26.2441030,0 84.0392261,26.2440761,0 84.0391932,26.2439592,0 84.0390492,26.2440002,0 84.0390811,26.2441030,0
+      </coordinates></LinearRing></outerBoundaryIs></Polygon>
+    </Placemark>
+    <Placemark>
+      <name>Hatpokhar 44</name>
+      <description><![CDATA[Village: Hatpokhar<br/>Gata No: 44<br/>2015 Khata: 00067 | Current Khata: 00068<br/>Official ROR Area: 0.008 ha (80 sq m)<br/>Map Polygon Area: 0.0132 ha<br/>Status: Review (A)<br/>Google Maps: https://www.google.com/maps?q=26.244009,84.039258]]></description>
+      <styleUrl>#Review_A</styleUrl>
+      <Polygon><outerBoundaryIs><LinearRing><coordinates>
+        84.0392289,26.2440757,0 84.0393201,26.2440585,0 84.0392999,26.2439518,0 84.0392500,26.2439427,0 84.0391961,26.2439586,0 84.0392289,26.2440757,0
+      </coordinates></LinearRing></outerBoundaryIs></Polygon>
+    </Placemark>
+    <Placemark>
+      <name>Hatpokhar 46</name>
+      <description><![CDATA[Village: Hatpokhar<br/>Gata No: 46<br/>2015 Khata: 00068 | Current Khata: 00084<br/>Official ROR Area: 0.130 ha (1300 sq m)<br/>Map Polygon Area: 0.1225 ha<br/>Status: Duplicate Check (D)<br/>Google Maps: https://www.google.com/maps?q=26.244237,84.039539]]></description>
+      <styleUrl>#Duplicate_Check_D</styleUrl>
+      <Polygon><outerBoundaryIs><LinearRing><coordinates>
+        84.0392468,26.2443956,0 84.0398941,26.2441945,0 84.0398622,26.2440775,0 84.0393050,26.2441796,0 84.0391830,26.2442150,0 84.0392468,26.2443956,0
+      </coordinates></LinearRing></outerBoundaryIs></Polygon>
+    </Placemark>
+    <Placemark>
+      <name>Hatpokhar 51</name>
+      <description><![CDATA[Village: Hatpokhar<br/>Gata No: 51<br/>2015 Khata: 00066 | Current Khata: 00067<br/>Official ROR Area: 0.486 ha (4860 sq m)<br/>Map Polygon Area: 0.4627 ha<br/>Status: Review (A)<br/>Google Maps: https://www.google.com/maps?q=26.244173,84.041039]]></description>
+      <styleUrl>#Review_A</styleUrl>
+      <Polygon><outerBoundaryIs><LinearRing><coordinates>
+        84.0410022,26.2447625,0 84.0413973,26.2446569,0 84.0413589,26.2445628,0 84.0412995,26.2444506,0 84.0412830,26.2444070,0 84.0410608,26.2436640,0 84.0410523,26.2436318,0 84.0411007,26.2436169,0 84.0410744,26.2435943,0 84.0410331,26.2435836,0 84.0410340,26.2436206,0 84.0410265,26.2436254,0 84.0406814,26.2436813,0 84.0410022,26.2447625,0
+      </coordinates></LinearRing></outerBoundaryIs></Polygon>
+    </Placemark>
+    <Placemark>
+      <name>Hatpokhar 37मि</name>
+      <description><![CDATA[Village: Hatpokhar<br/>Gata No: 37मि<br/>2015 Khata: 00002 | Current Khata: 00087<br/>Official ROR Area: 0.283 ha (2830 sq m)<br/>Map Polygon Area: 0.7534 ha<br/>Status: Confirmed (S)<br/>Google Maps: https://www.google.com/maps?q=26.244647,84.039445]]></description>
+      <styleUrl>#Confirmed_S</styleUrl>
+      <Polygon><outerBoundaryIs><LinearRing><coordinates>
+        84.0389667,26.2450900,0 84.0400839,26.2448123,0 84.0398960,26.2442025,0 84.0392603,26.2443981,0 84.0388080,26.2445471,0 84.0389867,26.2449952,0 84.0389667,26.2450900,0
+      </coordinates></LinearRing></outerBoundaryIs></Polygon>
+    </Placemark>
+    <Placemark>
+      <name>Hatpokhar 45मि</name>
+      <description><![CDATA[Village: Hatpokhar<br/>Gata No: 45मि<br/>2015 Khata: 00020 | Current Khata: 00016<br/>Official ROR Area: 0.121 ha (1210 sq m)<br/>Map Polygon Area: 0.1210 ha<br/>Status: Confirmed (V)<br/>Google Maps: https://www.google.com/maps?q=26.244017,84.039580]]></description>
+      <styleUrl>#Confirmed_V</styleUrl>
+      <Polygon><outerBoundaryIs><LinearRing><coordinates>
+        84.0393403,26.2441669,0 84.0398618,26.2440719,0 84.0398018,26.2438672,0 84.0394288,26.2439411,0 84.0393350,26.2439644,0 84.0393267,26.2439310,0 84.0393049,26.2439505,0 84.0393251,26.2440609,0 84.0393017,26.2440659,0 84.0393403,26.2441669,0
+      </coordinates></LinearRing></outerBoundaryIs></Polygon>
+    </Placemark>
+    <Placemark>
+      <name>Hatpokhar 47</name>
+      <description><![CDATA[Village: Hatpokhar<br/>Gata No: 47<br/>2015 Khata: 00052 | Current Khata: 00054<br/>Official ROR Area: 0.388 ha (3880 sq m)<br/>Map Polygon Area: 0.3584 ha<br/>Status: Confirmed (S)<br/>Google Maps: https://www.google.com/maps?q=26.244401,84.040111]]></description>
+      <styleUrl>#Confirmed_S</styleUrl>
+      <Polygon><outerBoundaryIs><LinearRing><coordinates>
+        84.0401513,26.2449913,0 84.0404096,26.2449208,0 84.0400926,26.2438243,0 84.0400871,26.2438105,0 84.0400819,26.2438106,0 84.0398130,26.2438697,0 84.0399405,26.2443153,0 84.0401513,26.2449913,0
+      </coordinates></LinearRing></outerBoundaryIs></Polygon>
+    </Placemark>
+    <Placemark>
+      <name>Hatpokhar-Abadi 42</name>
+      <description><![CDATA[Village: Hatpokhar<br/>Gata No: 42<br/>2015 Khata: 00097 | Current Khata: 00101<br/>Official ROR Area: 0.053 ha (530 sq m)<br/>Map Polygon Area: 0.0445 ha<br/>Status: Abadi (B)<br/>Google Maps: https://www.google.com/maps?q=26.244115,84.038957]]></description>
+      <styleUrl>#Abadi_B</styleUrl>
+      <Polygon><outerBoundaryIs><LinearRing><coordinates>
+        84.0388822,26.2442275,0 84.0390976,26.2441691,0 84.0390463,26.2440015,0 84.0388169,26.2440668,0 84.0388822,26.2442275,0
+      </coordinates></LinearRing></outerBoundaryIs></Polygon>
+    </Placemark>
+    <Placemark>
+      <name>Hatpokhar-Abadi 63ख</name>
+      <description><![CDATA[Village: Hatpokhar<br/>Gata No: 63ख<br/>2015 Khata: 00097 | Current Khata: 00101<br/>Official ROR Area: 0.032 ha (320 sq m)<br/>Map Polygon Area: 0.1921 ha<br/>Status: Abadi (B)<br/>Google Maps: https://www.google.com/maps?q=26.245256,84.041766]]></description>
+      <styleUrl>#Abadi_B</styleUrl>
+      <Polygon><outerBoundaryIs><LinearRing><coordinates>
+        84.0416336,26.2455272,0 84.0418563,26.2454304,0 84.0420079,26.2453717,0 84.0419844,26.2450711,0 84.0415201,26.2449912,0 84.0415628,26.2451237,0 84.0416336,26.2455272,0
+      </coordinates></LinearRing></outerBoundaryIs></Polygon>
+    </Placemark>
+    <Placemark>
+      <name>Hatpokhar-Abadi 64</name>
+      <description><![CDATA[Village: Hatpokhar<br/>Gata No: 64<br/>2015 Khata: 00097 | Current Khata: 00101<br/>Official ROR Area: 0.109 ha (1090 sq m)<br/>Map Polygon Area: 0.0848 ha<br/>Status: Abadi (B)<br/>Google Maps: https://www.google.com/maps?q=26.245388,84.041497]]></description>
+      <styleUrl>#Abadi_B</styleUrl>
+      <Polygon><outerBoundaryIs><LinearRing><coordinates>
+        84.0414363,26.2456149,0 84.0415016,26.2455806,0 84.0416269,26.2455306,0 84.0415636,26.2451595,0 84.0414691,26.2451687,0 84.0414529,26.2452472,0 84.0413673,26.2452460,0 84.0414363,26.2456149,0
+      </coordinates></LinearRing></outerBoundaryIs></Polygon>
+    </Placemark>
+    <Placemark>
+      <name>Hatpokhar-Abadi 67</name>
+      <description><![CDATA[Village: Hatpokhar<br/>Gata No: 67<br/>2015 Khata: 00097 | Current Khata: 00101<br/>Official ROR Area: 0.040 ha (400 sq m)<br/>Map Polygon Area: 0.0321 ha<br/>Status: Abadi (B)<br/>Google Maps: https://www.google.com/maps?q=26.245876,84.042551]]></description>
+      <styleUrl>#Abadi_B</styleUrl>
+      <Polygon><outerBoundaryIs><LinearRing><coordinates>
+        84.0425227,26.2459849,0 84.0427115,26.2459574,0 84.0426909,26.2458823,0 84.0425464,26.2458956,0 84.0424983,26.2457690,0 84.0423912,26.2457786,0 84.0425227,26.2459849,0
+      </coordinates></LinearRing></outerBoundaryIs></Polygon>
+    </Placemark>
+    <Placemark>
+      <name>Hatpokhar-Abadi 72क</name>
+      <description><![CDATA[Village: Hatpokhar<br/>Gata No: 72क<br/>2015 Khata: 00097 | Current Khata: 00101<br/>Official ROR Area: 0.919 ha (9190 sq m)<br/>Map Polygon Area: 0.9292 ha<br/>Status: Abadi (B)<br/>Google Maps: https://www.google.com/maps?q=26.246477,84.042138]]></description>
+      <styleUrl>#Abadi_B</styleUrl>
+      <Polygon><outerBoundaryIs><LinearRing><coordinates>
+        84.0415949,26.2473270,0 84.0421267,26.2472007,0 84.0419906,26.2467370,0 84.0423802,26.2465945,0 84.0424542,26.2465770,0 84.0424611,26.2465704,0 84.0424459,26.2465292,0 84.0424563,26.2465226,0 84.0425161,26.2465054,0 84.0425424,26.2465623,0 84.0425492,26.2465494,0 84.0426337,26.2465284,0 84.0426139,26.2464490,0 84.0426277,26.2464359,0 84.0427498,26.2463630,0 84.0428068,26.2463746,0 84.0428741,26.2463731,0 84.0428917,26.2463664,0 84.0428833,26.2463186,0 84.0429136,26.2462573,0 84.0429163,26.2462221,0 84.0428995,26.2461234,0 84.0427658,26.2461613,0 84.0427585,26.2461519,0 84.0427311,26.2460534,0 84.0424165,26.2460825,0 84.0423783,26.2461120,0 84.0422596,26.2461817,0 84.0420625,26.2462338,0 84.0419563,26.2462360,0 84.0417635,26.2461826,0 84.0417419,26.2461671,0 84.0416830,26.2460852,0 84.0415972,26.2459209,0 84.0414834,26.2457699,0 84.0413920,26.2456600,0 84.0413776,26.2456539,0 84.0413426,26.2456674,0 84.0414225,26.2457424,0 84.0414301,26.2457614,0 84.0414356,26.2458380,0 84.0415851,26.2461352,0 84.0414868,26.2461725,0 84.0413497,26.2462137,0 84.0413499,26.2462201,0 84.0414385,26.2463556,0 84.0416944,26.2462512,0 84.0417211,26.2463209,0 84.0417746,26.2463357,0 84.0417855,26.2463451,0 84.0418366,26.2465389,0 84.0417950,26.2465750,0 84.0417933,26.2466453,0 84.0417829,26.2466551,0 84.0416380,26.2466710,0 84.0416457,26.2466932,0 84.0415726,26.2467427,0 84.0416707,26.2471081,0 84.0416463,26.2471246,0 84.0415306,26.2471718,0 84.0415949,26.2473270,0
+      </coordinates></LinearRing></outerBoundaryIs></Polygon>
+    </Placemark>
+  </Folder>
+  <Folder><name>Sasna</name>
+    <Placemark>
+      <name>Sasna 5</name>
+      <description><![CDATA[Village: Sasna<br/>Gata No: 5<br/>2015 Khata: 00015 | Current Khata: 00079<br/>Official ROR Area: 0.300 ha (3000 sq m)<br/>Map Polygon Area: 0.2910 ha<br/>Status: Confirmed (S)<br/>Google Maps: https://www.google.com/maps?q=26.243295,84.041475]]></description>
+      <styleUrl>#Confirmed_S</styleUrl>
+      <Polygon><outerBoundaryIs><LinearRing><coordinates>
+        84.0411139,26.2435204,0 84.0419285,26.2433682,0 84.0418801,26.2430692,0 84.0410210,26.2432174,0 84.0411139,26.2435204,0
+      </coordinates></LinearRing></outerBoundaryIs></Polygon>
+    </Placemark>
+    <Placemark>
+      <name>Sasna 6</name>
+      <description><![CDATA[Village: Sasna<br/>Gata No: 6<br/>2015 Khata: 00015 | Current Khata: 00079<br/>Official ROR Area: 0.190 ha (1900 sq m)<br/>Map Polygon Area: 0.1811 ha<br/>Status: Confirmed (S)<br/>Google Maps: https://www.google.com/maps?q=26.243051,84.041420]]></description>
+      <styleUrl>#Confirmed_S</styleUrl>
+      <Polygon><outerBoundaryIs><LinearRing><coordinates>
+        84.0410194,26.2432084,0 84.0418776,26.2430604,0 84.0418526,26.2428923,0 84.0409620,26.2430157,0 84.0410194,26.2432084,0
+      </coordinates></LinearRing></outerBoundaryIs></Polygon>
+    </Placemark>
+    <Placemark>
+      <name>Sasna 32</name>
+      <description><![CDATA[Village: Sasna<br/>Gata No: 32<br/>2015 Khata: 00016 | Current Khata: 00080<br/>Official ROR Area: 0.069 ha (690 sq m)<br/>Map Polygon Area: 0.0742 ha<br/>Status: Confirmed (S)<br/>Google Maps: https://www.google.com/maps?q=26.239018,84.040699]]></description>
+      <styleUrl>#Confirmed_S</styleUrl>
+      <Polygon><outerBoundaryIs><LinearRing><coordinates>
+        84.0406659,26.2392285,0 84.0408243,26.2391950,0 84.0407421,26.2388067,0 84.0405727,26.2388316,0 84.0406659,26.2392285,0
+      </coordinates></LinearRing></outerBoundaryIs></Polygon>
+    </Placemark>
+  </Folder>
+  <Folder><name>Aithi</name>
+    <Placemark>
+      <name>Aithi 159</name>
+      <description><![CDATA[Village: Aithi<br/>Gata No: 159<br/>2015 Khata: 00058 | Current Khata: 00104<br/>Official ROR Area: 0.295 ha (2950 sq m)<br/>Map Polygon Area: 0.3004 ha<br/>Status: Confirmed (V)<br/>Google Maps: https://www.google.com/maps?q=26.245095,84.037378]]></description>
+      <styleUrl>#Confirmed_V</styleUrl>
+      <Polygon><outerBoundaryIs><LinearRing><coordinates>
+        84.0373686,26.2455122,0 84.0376873,26.2454100,0 84.0374093,26.2446778,0 84.0370681,26.2447873,0 84.0373686,26.2455122,0
+      </coordinates></LinearRing></outerBoundaryIs></Polygon>
+    </Placemark>
+    <Placemark>
+      <name>Aithi 160</name>
+      <description><![CDATA[Village: Aithi<br/>Gata No: 160<br/>2015 Khata: 00083 | Current Khata: 00083<br/>Official ROR Area: 0.271 ha (2710 sq m)<br/>Map Polygon Area: 0.2555 ha<br/>Status: Confirmed (V)<br/>Google Maps: https://www.google.com/maps?q=26.244996,84.037700]]></description>
+      <styleUrl>#Confirmed_V</styleUrl>
+      <Polygon><outerBoundaryIs><LinearRing><coordinates>
+        84.0376965,26.2454082,0 84.0379815,26.2453146,0 84.0376919,26.2445850,0 84.0374179,26.2446750,0 84.0376965,26.2454082,0
+      </coordinates></LinearRing></outerBoundaryIs></Polygon>
+    </Placemark>
+  </Folder>
+</Document>
+</kml>
