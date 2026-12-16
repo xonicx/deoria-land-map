@@ -117,6 +117,7 @@ FEATURES.forEach(feat => {
   const p = feat.properties;
   const col = baseColor(p.village);
   const layer = L.geoJSON(feat, {
+    interactive: false,
     style: { color: col, weight: 0, opacity: 0, fillColor: col, fillOpacity: 0 }
   });
 
@@ -198,8 +199,8 @@ const extraGroup = L.layerGroup().addTo(map);
 const extraLayers = [];
 EXTRA_RECTS.forEach(c => {
   const rect = c.p && c.p.length >= 3
-    ? L.polygon(c.p, { color: '#ffd600', weight: 0, opacity: 0, fillColor: '#ffd600', fillOpacity: 0 })
-    : L.rectangle([[c.b[0], c.b[1]], [c.b[2], c.b[3]]], { color: '#ffd600', weight: 0, opacity: 0, fillColor: '#ffd600', fillOpacity: 0 });
+    ? L.polygon(c.p, { interactive: false, color: '#ffd600', weight: 0, opacity: 0, fillColor: '#ffd600', fillOpacity: 0 })
+    : L.rectangle([[c.b[0], c.b[1]], [c.b[2], c.b[3]]], { interactive: false, color: '#ffd600', weight: 0, opacity: 0, fillColor: '#ffd600', fillOpacity: 0 });
   const ownersHtml = c.o && c.o.length
     ? `<ol class="owners-list">${c.o.map(o => `<li>${o}</li>`).join('')}</ol>`
     : '<i>No individual owners listed</i>';
