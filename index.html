@@ -468,16 +468,65 @@ function wgs84ToUtm44N(lat, lon) {
   ];
 }
 
+function pointInPoly(lat, lng, poly) {
+  let inside = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const xi = poly[i][0], yi = poly[i][1];
+    const xj = poly[j][0], yj = poly[j][1];
+    const intersect = ((yi > lng) !== (yj > lng)) && (lat < (xj - xi) * (lng - yi) / (yj - yi + 1e-15) + xi);
+    if (intersect) inside = !inside;
+  }
+  return inside;
+}
+
 map.on('click', e => {
   const lat = e.latlng.lat, lng = e.latlng.lng;
-  let best = null, bestArea = Infinity;
-  for (const c of ALL_CACHE) {
-    if (lat >= c.b[0] && lat <= c.b[2] && lng >= c.b[1] && lng <= c.b[3]) {
-      const area = (c.b[2] - c.b[0]) * (c.b[3] - c.b[1]);
-      if (area < bestArea) { bestArea = area; best = c; }
+  const popup = L.popup({ maxWidth: 320 }).setLatLng(e.latlng);
+
+  // 1. Exact polygon check in FEATURES first (includes shares & Aithi 212)
+  for (const ft of FEATURES) {
+    const p = ft.properties;
+    if (p.approx) continue;
+    const ring = ft.geometry.coordinates[0].map(pt => [pt[1], pt[0]]);
+    if (pointInPoly(lat, lng, ring)) {
+      const ownersHtml = p.owners && p.owners.length
+        ? `<ol class="owners-list">${p.owners.map(o => {
+            const sh = p.owner_shares && p.owner_shares[o];
+            return sh ? `<li>${o} — <b>${sh.pct}%</b> (${sh.ha.toFixed(4)} ha / ${fmtKattha(sh.ha)})</li>` : `<li>${o}</li>`;
+          }).join('')}</ol>`
+        : '<i>No individual owners listed</i>';
+      popup.setContent(
+        `<div style="min-width:230px">
+          <b>${p.label}</b><br/>
+          <b>Khata:</b> ${p.khata_curr} &bull; <b>Area:</b> ${p.ror_ha.toFixed(3)} ha (${fmtKattha(p.ror_ha)})<br/>
+          <b>Current Holders (${p.owners.length}):</b>
+          ${ownersHtml}
+        </div>`
+      ).openOn(map);
+      return;
     }
   }
-  const popup = L.popup({ maxWidth: 320 }).setLatLng(e.latlng);
+
+  // 2. Exact polygon check in ALL_CACHE
+  let best = null;
+  for (const c of ALL_CACHE) {
+    if (c.p && c.p.length >= 3 && pointInPoly(lat, lng, c.p)) {
+      best = c;
+      break;
+    }
+  }
+
+  // 3. Fallback to smallest bounding box only if no exact polygon matched
+  if (!best) {
+    let bestArea = Infinity;
+    for (const c of ALL_CACHE) {
+      if (lat >= c.b[0] && lat <= c.b[2] && lng >= c.b[1] && lng <= c.b[3]) {
+        const area = (c.b[2] - c.b[0]) * (c.b[3] - c.b[1]);
+        if (area < bestArea) { bestArea = area; best = c; }
+      }
+    }
+  }
+
   if (best) {
     const ownersHtml = best.o && best.o.length
       ? `<ol class="owners-list">${best.o.map(o => `<li>${o}</li>`).join('')}</ol>`
