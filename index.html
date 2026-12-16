@@ -32,6 +32,13 @@
     background: #11151d; color: #fff; font-size: 13px; box-sizing: border-box; margin-top: 4px;
   }
   #filterStatus { font-size: 11px; color: #ffd54f; margin-top: 4px; min-height: 15px; }
+  #selectedChips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 4px;
+    background: #2b6cb0; color: #fff; font-size: 11px; padding: 2px 7px;
+    border-radius: 12px; border: 1px solid #63b3ed;
+  }
+  .chip-x { cursor: pointer; font-weight: 700; color: #fed7d7; margin-left: 2px; }
   .ac-wrap { position: relative; }
   #suggestions {
     position: absolute; left: 0; right: 0; top: 100%; z-index: 2000;
@@ -56,6 +63,7 @@
     <input type="text" id="nameFilter" autocomplete="off" placeholder="Type name in English or Hindi (e.g. swaminath, lallan)..." />
     <div id="suggestions"></div>
   </div>
+  <div id="selectedChips"></div>
   <div id="filterStatus"></div>
   <div class="ctrl-row"><label><input type="checkbox" id="chkHat" checked /> Hatpokhar (191762)</label></div>
   <div class="ctrl-row"><label><input type="checkbox" id="chkAithi" checked /> Aithi (191761)</label></div>
@@ -174,7 +182,7 @@ function toLatin(str) {
 
 function normEn(s) {
   return s.toLowerCase()
-    .replace(/w/g, 'v')
+    .replace(/[wb]/g, 'v')
     .replace(/ee/g, 'i').replace(/oo/g, 'u')
     .replace(/sh/g, 's').replace(/ph/g, 'f')
     .replace(/(.)\1+/g, '$1')
@@ -260,19 +268,17 @@ KATH_PLOTS.forEach(c => {
 });
 
 // Render matched Kathghara plots in a clean dashed grid inside the approximate Kathghara zone (west of Hatpokhar/Sasna)
-function renderKathMatches(qRaw, qNorm) {
+function renderKathMatches(selectedNorms) {
   kathGroup.clearLayers();
-  if (!qRaw) return 0;
+  if (!selectedNorms.length) return 0;
   const matched = KATH_PLOTS.filter(c =>
     (c.o || []).some(o => {
-      if (o.toLowerCase().includes(qRaw)) return true;
       const info = uniqueOwners.get(o);
-      return info && (info.latin.includes(qRaw) || (qNorm && info.norm.includes(qNorm)));
+      return info && selectedNorms.includes(info.norm);
     })
   );
   if (!matched.length) return 0;
 
-  // Layout grid starting at (26.2442, 84.0322) going east/south in ~55m cells
   const baseLat = 26.2442, baseLon = 84.0322;
   const cols = Math.max(1, Math.ceil(Math.sqrt(matched.length)));
   const cellLat = 0.00050, cellLon = 0.00055, pad = 0.00005;
@@ -284,7 +290,7 @@ function renderKathMatches(qRaw, qNorm) {
     const rect = L.rectangle([[lat0, lon0], [lat1, lon1]], {
       color: '#e040fb', weight: 2.5, opacity: 0.95, fillColor: '#e040fb', fillOpacity: 0.3, dashArray: '5, 4'
     });
-    rect.bindTooltip(`Kathghara ${c.g} (Approx.)`, { permanent: true, direction: 'center', className: 'plot-label' });
+    rect.bindTooltip(`${c.g}`, { permanent: matched.length <= 8, direction: 'center', className: 'plot-label' });
     const ownersHtml = c.o.length
       ? `<ol class="owners-list">${c.o.map(o => `<li>${o}</li>`).join('')}</ol>`
       : '<i>No individual owners listed</i>';
@@ -302,31 +308,48 @@ function renderKathMatches(qRaw, qNorm) {
   return matched.length;
 }
 
-function applyFilter(rawQuery) {
-  const qRaw = rawQuery.trim().toLowerCase();
-  const qNorm = normEn(toLatin(qRaw));
+const selectedPeople = []; // [{raw, norm}]
+
+function renderChips() {
+  const box = document.getElementById('selectedChips');
+  box.innerHTML = selectedPeople.map((p, idx) =>
+    `<span class="chip">${p.raw}<span class="chip-x" data-idx="${idx}">&times;</span></span>`
+  ).join('');
+  box.querySelectorAll('.chip-x').forEach(el => {
+    el.onclick = () => {
+      selectedPeople.splice(parseInt(el.getAttribute('data-idx'), 10), 1);
+      renderChips();
+      applySelected();
+    };
+  });
+}
+
+function applySelected() {
   const statusEl = document.getElementById('filterStatus');
-  if (!qRaw) {
+  const selectedNorms = selectedPeople.map(p => p.norm);
+  if (!selectedNorms.length) {
     plotLayers.forEach(({ layer, props }) => {
       const col = baseColor(props.village);
       layer.setStyle({ color: col, weight: 0, opacity: 0, fillColor: col, fillOpacity: 0 });
     });
     extraLayers.forEach(({ layer }) => layer.setStyle({ weight: 0, opacity: 0, fillOpacity: 0 }));
-    extraLayers.forEach(({ layer }) => layer.setStyle({ weight: 0, opacity: 0, fillOpacity: 0 }));
     kathGroup.clearLayers();
     statusEl.textContent = '';
     return;
   }
+
   let matches = 0;
   let matchBounds = null;
+  const matchedKeys = new Set();
+
   plotLayers.forEach(({ layer, props }) => {
     const hit = (props.owners || []).some(o => {
-      if (o.toLowerCase().includes(qRaw)) return true;
       const info = uniqueOwners.get(o);
-      return info && (info.latin.includes(qRaw) || (qNorm && info.norm.includes(qNorm)));
+      return info && selectedNorms.includes(info.norm);
     });
     if (hit) {
       matches++;
+      matchedKeys.add(`${props.village}:${props.gata}`);
       layer.setStyle({ color: '#ffd600', weight: 4, opacity: 1, fillColor: '#ffd600', fillOpacity: 0.45, dashArray: null });
       matchBounds = matchBounds ? matchBounds.extend(layer.getBounds()) : L.latLngBounds(layer.getBounds());
     } else {
@@ -334,11 +357,11 @@ function applyFilter(rawQuery) {
       layer.setStyle({ color: col, weight: 0, opacity: 0, fillColor: col, fillOpacity: 0 });
     }
   });
+
   extraLayers.forEach(({ layer, c }) => {
-    const hit = qRaw && (c.o || []).some(o => {
-      if (o.toLowerCase().includes(qRaw)) return true;
+    const hit = (c.o || []).some(o => {
       const info = uniqueOwners.get(o);
-      return info && (info.latin.includes(qRaw) || (qNorm && info.norm.includes(qNorm)));
+      return info && selectedNorms.includes(info.norm);
     });
     if (hit) {
       matches++;
@@ -348,38 +371,27 @@ function applyFilter(rawQuery) {
       layer.setStyle({ color: '#ffd600', weight: 0, opacity: 0, fillColor: '#ffd600', fillOpacity: 0 });
     }
   });
-  extraLayers.forEach(({ layer, c }) => {
-    const hit = qRaw && (c.o || []).some(o => {
-      if (o.toLowerCase().includes(qRaw)) return true;
-      const info = uniqueOwners.get(o);
-      return info && (info.latin.includes(qRaw) || (qNorm && info.norm.includes(qNorm)));
-    });
-    if (hit) {
-      matches++;
-      layer.setStyle({ color: '#ffd600', weight: 3, opacity: 1, fillColor: '#ffd600', fillOpacity: 0.35 });
-      matchBounds = matchBounds ? matchBounds.extend(layer.getBounds()) : L.latLngBounds(layer.getBounds());
-    } else {
-      layer.setStyle({ color: '#ffd600', weight: 0, opacity: 0, fillColor: '#ffd600', fillOpacity: 0 });
-    }
-  });
+
   let totalHa = 0;
   plotLayers.forEach(({ props }) => {
     (props.owners || []).forEach(o => {
       const info = uniqueOwners.get(o);
-      if (o.toLowerCase().includes(qRaw) || (info && (info.latin.includes(qRaw) || (qNorm && info.norm.includes(qNorm))))) {
-        if (props.owner_shares && props.owner_shares[o]) totalHa += props.owner_shares[o].ha;
+      if (info && selectedNorms.includes(info.norm) && props.owner_shares && props.owner_shares[o]) {
+        totalHa += props.owner_shares[o].ha;
       }
     });
   });
-  const kathMatches = renderKathMatches(qRaw, qNorm);
+
+  const kathMatches = renderKathMatches(selectedNorms);
   matches += kathMatches;
   if (kathMatches > 0 && document.getElementById('chkKath').checked) {
     const kb = L.featureGroup(kathGroup.getLayers()).getBounds();
     matchBounds = matchBounds ? matchBounds.extend(kb) : kb;
   }
+
   const haTxt = totalHa > 0 ? ` • Total Share: ${totalHa.toFixed(4)} ha` : '';
   const kathTxt = kathMatches > 0 ? ` (incl. ${kathMatches} approx. in Kathghara)` : '';
-  statusEl.textContent = matches ? `Matched ${matches} plot(s)${kathTxt}${haTxt}` : `No plots matched "${rawQuery.trim()}"`;
+  statusEl.textContent = matches ? `Matched ${matches} plot(s)${kathTxt}${haTxt}` : 'No plots matched';
   if (matchBounds) map.fitBounds(matchBounds, { maxZoom: 18, padding: [40, 40] });
 }
 
@@ -388,9 +400,8 @@ const suggBox = document.getElementById('suggestions');
 
 filterInput.addEventListener('input', e => {
   const val = e.target.value;
-  applyFilter(val);
   const qRaw = val.trim().toLowerCase();
-  const qNorm = normEn(qRaw);
+  const qNorm = normEn(toLatin(qRaw));
   if (!qRaw) { suggBox.style.display = 'none'; return; }
 
   const hits = [];
@@ -400,8 +411,8 @@ filterInput.addEventListener('input', e => {
     }
   });
   if (!hits.length) { suggBox.style.display = 'none'; return; }
-  suggBox.innerHTML = hits.slice(0, 12).map(h =>
-    `<div class="ac-item" data-val="${h.raw.replace(/"/g, '&quot;')}">
+  suggBox.innerHTML = hits.slice(0, 15).map(h =>
+    `<div class="ac-item" data-raw="${h.raw.replace(/"/g, '&quot;')}" data-norm="${h.norm}">
       <div>${h.raw}</div>
       <div class="ac-en">${h.latin}</div>
     </div>`
@@ -409,10 +420,15 @@ filterInput.addEventListener('input', e => {
   suggBox.style.display = 'block';
   suggBox.querySelectorAll('.ac-item').forEach(el => {
     el.onclick = () => {
-      const chosen = el.getAttribute('data-val');
-      filterInput.value = chosen;
+      const raw = el.getAttribute('data-raw');
+      const norm = el.getAttribute('data-norm');
+      if (!selectedPeople.some(p => p.norm === norm)) {
+        selectedPeople.push({ raw, norm });
+      }
+      filterInput.value = '';
       suggBox.style.display = 'none';
-      applyFilter(chosen);
+      renderChips();
+      applySelected();
     };
   });
 });
